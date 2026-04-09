@@ -1,0 +1,9 @@
+services:
+  bind:
+    image: internetsystemsconsortium/bind9:9.18
+    container_name: dns-server
+    network_mode: host
+    volumes:
+      - ./config/named.conf:/etc/bind/named.conf:ro
+      - ./zones/db.example.test:/var/lib/bind/db.example.test:ro
+    restart: unless-stopped
